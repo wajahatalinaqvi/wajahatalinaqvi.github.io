@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SystemVisual } from "@/components/visuals/SystemVisual";
@@ -10,7 +11,7 @@ export function Hero() {
     <HeroMotion>
       <div className="hero-intro" data-hero>
         <span className="status-dot" />
-        <span className="hero-scramble">HELLO, I’M WAJAHAT NAQVI</span>
+        <span className="hero-scramble">SHOPIFY FULL-STACK DEVELOPER</span>
         <span className="intro-divider" />
         <span className="hero-scramble">BASED IN LAHORE, PK</span>
       </div>
@@ -18,21 +19,44 @@ export function Hero() {
       <div className="hero-spotlight" aria-hidden="true" />
       <h1
         id="hero-heading"
-        aria-label="Wajahat Naqvi, Shopify Full-Stack Developer"
+        aria-label="Hi, I’m Wajahat Naqvi, a Shopify Full-Stack Developer"
       >
-        <span className="sr-only">Wajahat Naqvi, Shopify </span>
-        <span className="hero-mask">
-          <span className="hero-line">Full-Stack</span>
-        </span>
         <span className="hero-mask hero-secondary">
-          <span className="hero-line">
-            Developer<span className="headline-period">.</span>
+          <span className="hero-line-group">
+            <span className="hero-line hero-line-a">Hi, I’m</span>
+            <span className="hero-avatar-wrap">
+              <Image
+                className="hero-avatar"
+                src="/images/wajahat-naqvi.webp"
+                alt=""
+                width={180}
+                height={180}
+                priority
+              />
+            </span>
           </span>
         </span>
+        <span className="hero-mask">
+          <span className="hero-line hero-line-b">
+            Wajahat<span className="headline-period">.</span>
+          </span>
+        </span>
+        <span className="sr-only"> Naqvi, Shopify Full-Stack Developer</span>
       </h1>
       <p className="hero-description" data-hero>
-        Building Shopify apps, storefronts, and full-stack products
-        <br className="desktop-break" /> from interface to infrastructure.
+        <span className="sr-only">
+          I build Shopify apps, Liquid storefronts, React interfaces, and
+          Laravel APIs, from interface to infrastructure.
+        </span>
+        <span aria-hidden="true">
+          I build{" "}
+          <span className="hero-rotator">
+            <span className="hero-rotator-word">Shopify apps</span>
+            <span className="hero-caret" />
+          </span>
+          <br />
+          from interface to infrastructure.
+        </span>
       </p>
       <div className="hero-actions" data-hero>
         <Button href="#work">View my work</Button>

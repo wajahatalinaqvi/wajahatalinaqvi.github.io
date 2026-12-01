@@ -42,7 +42,7 @@ try {
   });
   await page.goto(base);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Wajahat Naqvi, Shopify Full-StackDeveloper.",
+    "Hi, I’mWajahat. Naqvi, Shopify Full-Stack Developer",
   );
   await page.keyboard.press("Tab");
   await expect(

@@ -58,6 +58,11 @@ export function HeroMotion({ children }: { children: ReactNode }) {
             { scale: 0, duration: 0.6, ease: "back.out(4)" },
             0.85,
           )
+          .from(
+            ".hero-avatar",
+            { scale: 0, rotate: -40, duration: 0.9, ease: "back.out(2.2)" },
+            0.55,
+          )
           .from(".hero-description", { y: 20, opacity: 0 }, 0.55)
           .from(
             ".hero-actions .button",
@@ -79,17 +84,20 @@ export function HeroMotion({ children }: { children: ReactNode }) {
           end: "bottom top",
           scrub: 0.6,
         };
-        gsap.to(".hero h1 .hero-mask:first-child .hero-line", {
+        gsap.to(".hero-line-group", {
           xPercent: mobile ? -4 : -9,
           ease: "none",
           scrollTrigger: exit,
         });
-        gsap.to(".hero h1 .hero-secondary .hero-line", {
+        gsap.to(".hero-line-b", {
           xPercent: mobile ? 4 : 9,
           ease: "none",
           scrollTrigger: exit,
         });
-        gsap.to(".hero h1, .hero-intro, .hero-description", {
+        // Only the heading fades on exit. The intro line and description run
+        // their own opacity entrance; a scrubbed tween on the same property
+        // captured their hidden start state and left them invisible.
+        gsap.to(".hero h1", {
           opacity: 0.15,
           ease: "power1.in",
           scrollTrigger: { ...exit, end: "45% top" },
@@ -111,7 +119,41 @@ export function HeroMotion({ children }: { children: ReactNode }) {
               scrollTrigger: { ...exit, end: "bottom 25%" },
             });
         }
-        return () => split.revert();
+        // "I build ___": cycle through what I build, decoding each word.
+        const word =
+          root.current!.querySelector<HTMLElement>(".hero-rotator-word");
+        const words = [
+          "Shopify apps",
+          "Liquid storefronts",
+          "React interfaces",
+          "Laravel APIs",
+          "checkout extensions",
+        ];
+        const cycle = gsap.timeline({
+          repeat: -1,
+          delay: 2.4,
+          repeatDelay: 2.2,
+        });
+        words.forEach((_, i) => {
+          cycle.to(
+            word,
+            {
+              duration: 0.9,
+              ease: "none",
+              scrambleText: {
+                text: words[(i + 1) % words.length],
+                chars: "lowerCase",
+                speed: 0.7,
+              },
+            },
+            `+=${i === 0 ? 0 : 2.2}`,
+          );
+        });
+        return () => {
+          cycle.kill();
+          if (word) word.textContent = words[0];
+          split.revert();
+        };
       });
 
       // Pointer: a soft mint spotlight follows the cursor across the hero,

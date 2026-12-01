@@ -521,3 +521,56 @@ html[data-custom-cursor] .cursor-ring {
     gap: 4px;
   }
 }
+
+/* ---------- Personal hero: avatar and "I build ___" rotator ---------- */
+.hero-avatar-wrap {
+  display: inline-block;
+  margin-left: 0.22em;
+  vertical-align: -0.08em;
+  transition: transform 0.5s var(--ease);
+}
+.hero-avatar {
+  display: block;
+  width: 0.82em;
+  height: 0.82em;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 0.035em solid var(--accent);
+  box-shadow:
+    0 0 0 0.06em #63e6be1f,
+    0 0.12em 0.4em #0009;
+}
+.hero h1:hover .hero-avatar-wrap {
+  transform: rotate(-8deg) scale(1.06);
+}
+.hero-line-group {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero-description {
+  min-height: 3.2em;
+}
+.hero-rotator {
+  color: var(--accent);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hero-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: hero-caret 1s steps(1) infinite;
+}
+@keyframes hero-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-caret {
+    animation: none;
+  }
+}
