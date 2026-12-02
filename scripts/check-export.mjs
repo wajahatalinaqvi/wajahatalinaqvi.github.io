@@ -50,7 +50,24 @@ assert.equal(
   "Expected all eight project routes",
 );
 const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
-assert.equal((sitemap.match(/<loc>/g) || []).length, 9);
+// Every exported page except 404 must be in the sitemap, and vice versa.
+const pages = files
+  .filter((file) => !/404/.test(file) && !file.includes("_not-found"))
+  .map(
+    (file) =>
+      "/" +
+      path
+        .relative(root, path.dirname(file))
+        .split(path.sep)
+        .filter(Boolean)
+        .map((part) => `${part}/`)
+        .join(""),
+  )
+  .sort();
+const locs = [...sitemap.matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)]
+  .map((match) => match[1])
+  .sort();
+assert.deepEqual(locs, pages, "Sitemap must list exactly the exported pages");
 console.log(
   `PASS: ${files.length} HTML pages, eight project routes, local assets/links, titles, descriptions, canonical URLs, sitemap, and .nojekyll.`,
 );

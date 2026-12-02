@@ -6,3 +6,6 @@ playwright-report/
 *.tsbuildinfo
 .env*
 !.env.example
+
+# Generated at build time by scripts/blog-og.mjs
+public/og/blog/

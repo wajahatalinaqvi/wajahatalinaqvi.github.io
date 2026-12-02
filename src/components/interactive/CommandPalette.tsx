@@ -28,7 +28,7 @@ type Command = {
   id: string;
   label: string;
   hint: string;
-  group: "Navigate" | "Projects" | "Actions";
+  group: "Navigate" | "Projects" | "Articles" | "Actions";
   keywords: string;
   icon: typeof Hash;
   run: () => void | Promise<void>;
@@ -67,7 +67,13 @@ function score(query: string, text: string) {
   return i === q.length ? 1 : 0;
 }
 
-export function CommandPalette() {
+export type PaletteArticle = { slug: string; title: string; tags: string[] };
+
+export function CommandPalette({
+  articles = [],
+}: {
+  articles?: PaletteArticle[];
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -100,7 +106,9 @@ export function CommandPalette() {
 
   const commands = useMemo<Command[]>(() => {
     const go = (hash: string) => () =>
-      scrollToSection(hash, pathname, router.push);
+      hash.startsWith("/")
+        ? router.push(hash)
+        : scrollToSection(hash, pathname, router.push);
     return [
       ...(
         [
@@ -111,6 +119,7 @@ export function CommandPalette() {
           ["#experience", "Experience", "Career timeline"],
           ["#terminal", "Terminal", "Explore from the command line"],
           ["#contact", "Contact", "Start a conversation"],
+          ["/blog/", "Blog", "Articles and development notes"],
         ] as const
       ).map(([hash, label, hint]) => ({
         id: hash,
@@ -120,6 +129,15 @@ export function CommandPalette() {
         keywords: `${label} ${hint} section`,
         icon: hash === "#terminal" ? Terminal : Hash,
         run: go(hash),
+      })),
+      ...articles.map((article) => ({
+        id: `post-${article.slug}`,
+        label: article.title,
+        hint: article.tags.join(" · ") || "Article",
+        group: "Articles" as const,
+        keywords: `${article.title} ${article.tags.join(" ")} blog article post`,
+        icon: FileText,
+        run: () => router.push(`/blog/${article.slug}/`),
       })),
       ...projects.map((project) => ({
         id: project.slug,
@@ -176,7 +194,7 @@ export function CommandPalette() {
         },
       },
     ];
-  }, [pathname, router]);
+  }, [articles, pathname, router]);
 
   const results = useMemo(
     () =>

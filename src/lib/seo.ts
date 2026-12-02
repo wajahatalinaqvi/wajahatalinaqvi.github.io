@@ -132,3 +132,80 @@ export function projectGraph(project: Project) {
     ],
   };
 }
+
+export const postOgImage = (slug: string) => `/og/blog/${slug}.jpg`;
+
+export function blogGraph(
+  posts: { slug: string; title: string; date: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${profile.url}/blog/#blog`,
+    url: `${profile.url}/blog/`,
+    name: `${profile.name} — Blog`,
+    description:
+      "Notes on Shopify app development, Liquid storefronts, React, Laravel, and building for the web.",
+    inLanguage: "en",
+    author: { "@id": site.personId },
+    publisher: { "@id": site.personId },
+    isPartOf: { "@id": site.websiteId },
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      url: `${profile.url}/blog/${post.slug}/`,
+      datePublished: post.date,
+    })),
+  };
+}
+
+export function blogPostingGraph(post: {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  updated?: string;
+  tags: string[];
+  wordCount?: number;
+}) {
+  const url = `${profile.url}/blog/${post.slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        url,
+        mainEntityOfPage: url,
+        headline: post.title,
+        description: post.description,
+        datePublished: post.date,
+        dateModified: post.updated ?? post.date,
+        keywords: post.tags.join(", "),
+        image: `${profile.url}${postOgImage(post.slug)}`,
+        author: { "@id": site.personId },
+        publisher: { "@id": site.personId },
+        isPartOf: { "@id": `${profile.url}/blog/#blog` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${profile.url}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: `${profile.url}/blog/`,
+          },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
+}

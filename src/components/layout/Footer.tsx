@@ -13,6 +13,8 @@ export function Footer() {
         </Link>
         <p>© {new Date().getUTCFullYear()} · Built with intention.</p>
         <div className="footer-links">
+          <Link href="/blog/">Blog</Link>
+          <a href="/blog/rss.xml">RSS</a>
           <a href={profile.github} target="_blank" rel="noreferrer">
             GitHub
           </a>

@@ -10,6 +10,7 @@ import { TechMarquee } from "@/components/sections/TechMarquee";
 import { StackLab } from "@/components/interactive/StackLab";
 import { Terminal } from "@/components/interactive/Terminal";
 import { jsonLd, profilePageGraph } from "@/lib/seo";
+import { LatestWriting } from "@/components/sections/LatestWriting";
 import { PageMotion } from "@/components/animations/PageMotion";
 
 export default function Home() {
@@ -26,6 +27,7 @@ export default function Home() {
         <Experience />
         <Approach />
         <Terminal />
+        <LatestWriting />
         <Contact />
       </PageMotion>
       <script

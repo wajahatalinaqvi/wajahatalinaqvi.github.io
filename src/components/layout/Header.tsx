@@ -152,6 +152,13 @@ export function Header() {
               {link}
             </a>
           ))}
+          <Link
+            href="/blog/"
+            aria-current={pathname.startsWith("/blog") ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
+            Blog
+          </Link>
           <a href={profile.resume} className="resume-link">
             Résumé <ArrowUpRight size={14} aria-hidden="true" />
           </a>

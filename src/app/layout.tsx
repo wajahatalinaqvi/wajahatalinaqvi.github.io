@@ -5,10 +5,12 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { profile } from "@/content/profile";
 import { identityGraph, jsonLd } from "@/lib/seo";
+import { getPosts } from "@/lib/blog";
 import "./globals.css";
 import "./experience.css";
 import "./showcase.css";
 import "./interactive.css";
+import "./blog.css";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
 import { Cursor } from "@/components/animations/Cursor";
 import { CommandPalette } from "@/components/interactive/CommandPalette";
@@ -37,7 +39,10 @@ export const metadata: Metadata = {
   authors: [
     { name: "Wajahat Naqvi", url: "https://wajahatalinaqvi.github.io/" },
   ],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: { "application/rss+xml": "/blog/rss.xml" },
+  },
   openGraph: {
     title: "Wajahat Naqvi | Shopify Full-Stack Developer",
     description:
@@ -89,7 +94,13 @@ export default function RootLayout({
         <Footer />
         <SmoothScroll />
         <Cursor />
-        <CommandPalette />
+        <CommandPalette
+          articles={getPosts().map(({ slug, title, tags }) => ({
+            slug,
+            title,
+            tags,
+          }))}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLd(identityGraph())}

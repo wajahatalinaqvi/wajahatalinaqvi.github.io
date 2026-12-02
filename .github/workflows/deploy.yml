@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily at 03:15 UTC (08:15 in Lahore): publish any post scheduled for today.
+  schedule:
+    - cron: "15 3 * * *"
 
 permissions:
   contents: read
@@ -15,7 +18,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Scheduled runs only: rebuild just on days when a post's date arrives.
+  due:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      due: ${{ steps.check.outputs.due }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - id: check
+        run: node scripts/due-posts.mjs
+
   build:
+    needs: due
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.due.outputs.due == 'true') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -53,7 +76,7 @@ jobs:
           path: out
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -66,3 +89,18 @@ jobs:
       - name: Deploy approved build
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tell IndexNow (Bing, Yandex; Bing also feeds ChatGPT search) what changed.
+  notify:
+    needs: deploy
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: sleep 30 && node scripts/indexnow.mjs

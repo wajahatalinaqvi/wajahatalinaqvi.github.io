@@ -2,6 +2,7 @@ import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { experience } from "@/content/experience";
 import { skills } from "@/content/skills";
+import { getPosts } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
@@ -38,6 +39,16 @@ export function GET() {
         `- [${project.name}](${profile.url}/projects/${project.slug}/): ${project.type}. ${project.summary} Stack: ${project.stack.join(", ")}.`,
     ),
     "",
+    ...(getPosts().length
+      ? [
+          "## Articles",
+          ...getPosts().map(
+            (post) =>
+              `- [${post.title}](${profile.url}/blog/${post.slug}/) (${post.date}): ${post.description}`,
+          ),
+          "",
+        ]
+      : []),
   ];
   return new Response(lines.join("\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
