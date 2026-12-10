@@ -73,7 +73,7 @@ export function Contact() {
           <h2>
             Have something
             <br />
-            worth <em>building?</em>
+            worth building?
           </h2>
           <p>
             A product idea, a tricky integration, or a team that cares about the

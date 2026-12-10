@@ -18,7 +18,7 @@ export function StackDiagram({
 }) {
   return (
     <div className="stack-diagram">
-      <span className="stack-diagram-caption">HOW THE LAYERS CONNECT</span>
+      <span className="stack-diagram-caption">How the layers connect</span>
       <div className="stack-diagram-flow">
         {layers.map(({ id, label, icon: Icon }) => (
           <button

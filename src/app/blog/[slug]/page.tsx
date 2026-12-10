@@ -168,8 +168,8 @@ export default async function BlogPost({ params }: Props) {
                 </p>
                 <h2>{profile.name}</h2>
                 <p>
-                  Shopify full-stack developer in Lahore, building Shopify apps,
-                  Liquid storefronts, React interfaces, and Laravel APIs.
+                  Full-stack developer in Lahore, building React interfaces,
+                  Laravel backends, APIs and integrations.
                 </p>
                 <div className="post-author-links">
                   <Link href="/#work" className="text-link">

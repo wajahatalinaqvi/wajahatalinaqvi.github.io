@@ -17,7 +17,7 @@ export function LatestWriting() {
       <SectionHeading
         label="Latest writing"
         title="Notes from the build."
-        description="Practical write-ups on Shopify, React, Laravel and the details that make products feel right."
+        description="Practical write-ups on React, Laravel, APIs and the details that make products feel right."
       />
       <ol className="post-list">
         {posts.map((post) => (

@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { gsap, SplitText, useGSAP, motionConditions } from "@/lib/motion";
 
 const statement =
-  "The interface matters. So does everything behind it. I connect React interfaces, Laravel services, APIs and Shopify commerce into one system that feels simple to the people using it.";
+  "The interface matters. So does everything behind it. I connect React interfaces, Laravel services, APIs and third-party platforms into one system that feels simple to the people using it.";
 const highlights = ["interface", "everything", "one", "system", "simple"];
 
 // Words brighten one by one as the visitor reads down the page: the scroll
@@ -29,8 +29,10 @@ export function Manifesto() {
           .timeline({
             scrollTrigger: {
               trigger: root.current,
-              start: mobile ? "top 75%" : "top 65%",
-              end: mobile ? "bottom 60%" : "bottom 55%",
+              // Fully read by the time the statement reaches the upper part
+              // of the screen, so it never sits half-blurred in view.
+              start: mobile ? "top 90%" : "top 85%",
+              end: mobile ? "top 25%" : "top 20%",
               scrub: 0.5,
             },
           })

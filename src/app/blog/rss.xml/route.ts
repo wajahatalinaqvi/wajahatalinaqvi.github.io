@@ -37,7 +37,7 @@ ${post.tags.map((tag) => `      <category>${escape(tag)}</category>`).join("\n")
     <title>${escape(profile.name)} — Blog</title>
     <link>${profile.url}/blog/</link>
     <atom:link href="${profile.url}/blog/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Notes on Shopify app development, Liquid storefronts, React, Laravel, and building for the web.</description>
+    <description>Notes on full-stack development: React interfaces, Laravel APIs, integrations, and building for the web.</description>
     <language>en</language>
 ${posts[0] ? `    <lastBuildDate>${new Date(`${posts[0].updated ?? posts[0].date}T09:00:00Z`).toUTCString()}</lastBuildDate>\n` : ""}${items}
   </channel>

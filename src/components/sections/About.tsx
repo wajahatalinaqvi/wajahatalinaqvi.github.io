@@ -26,7 +26,7 @@ export function About() {
         <h2>
           I care about the
           <br />
-          whole <em>picture.</em>
+          whole picture.
         </h2>
         <p className="about-lead">
           The interface matters. So does everything behind it.
@@ -37,10 +37,10 @@ export function About() {
           and third-party integrations.
         </p>
         <p>
-          My commerce work brings that thinking to Shopify themes and
-          applications. I like turning complex requirements into clear
-          experiences, with reusable code and a structure that makes sense to
-          the next developer.
+          The same thinking carries into integrations, from webhooks and OAuth
+          to Shopify apps and storefronts. I like turning complex requirements
+          into clear experiences, with reusable code and a structure that makes
+          sense to the next developer.
         </p>
         <p>
           I use AI to explore ideas, debug, and refactor more efficiently. The

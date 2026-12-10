@@ -24,6 +24,8 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@tailwindcss/postcss": "^4.1.0",
     "geist": "^1.4.2",
     "github-slugger": "^2.0.0",
@@ -43,6 +45,7 @@
     "remark-rehype": "^11.1.2",
     "shiki": "^3.13.0",
     "tailwindcss": "^4.1.0",
+    "three": "^0.182.0",
     "unified": "^11.0.5"
   },
   "devDependencies": {
@@ -51,6 +54,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.182.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.4.6",
     "lighthouse": "^13.6.0",

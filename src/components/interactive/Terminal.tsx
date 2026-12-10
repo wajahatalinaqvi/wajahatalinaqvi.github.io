@@ -139,8 +139,8 @@ export function Terminal() {
             <>
               <b>{profile.name}</b> — {profile.role}, {profile.location}.
               <br />
-              React interfaces, Laravel backends, APIs, and Shopify commerce —
-              built as one connected system.
+              React interfaces, Laravel backends, APIs, and integrations — built
+              as one connected system.
             </>,
           ),
         ];

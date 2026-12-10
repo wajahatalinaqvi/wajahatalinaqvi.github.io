@@ -1,21 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --ink-950: #0b0f14;
-  --ink-900: #121821;
-  --ink-800: #1b232d;
-  --white-50: #f5f7fa;
-  --gray-400: #a0a8b5;
-  --mint-300: #63e6be;
-  --background: var(--ink-950);
-  --surface: var(--ink-900);
-  --surface-raised: var(--ink-800);
-  --text: var(--white-50);
-  --muted: var(--gray-400);
-  --accent: var(--mint-300);
-  --border: #252d36;
-  --button-bg: var(--accent);
-  --button-text: var(--background);
+  /* "The Stack": cool fog paper, ink type, cobalt for action, kraft for parcels. */
+  --fog: #e4e7e1;
+  --paper: #f4f5f1;
+  --paper-bright: #fbfbf8;
+  --ink: #16181d;
+  --graphite: #5a606b;
+  --cobalt: #2f45e8;
+  --cobalt-deep: #2234c0;
+  --kraft: #e09a3e;
+  --background: var(--fog);
+  --surface: var(--paper);
+  --surface-raised: var(--paper-bright);
+  --text: var(--ink);
+  --muted: var(--graphite);
+  --accent: var(--cobalt);
+  --accent-soft: #2f45e81a;
+  --accent-line: #2f45e866;
+  --border: #c9cdc5;
+  --button-bg: var(--ink);
+  --button-text: var(--paper);
   --space-1: 4px;
   --space-2: 8px;
   --space-4: 16px;
@@ -24,11 +29,11 @@
   --space-12: 48px;
   --space-16: 64px;
   --space-section: clamp(80px, 9vw, 144px);
-  --radius: 8px;
+  --radius: 10px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-fast: 180ms;
   --motion-normal: 400ms;
-  color-scheme: dark;
+  color-scheme: light;
 }
 @theme inline {
   --color-background: var(--background);
@@ -37,6 +42,7 @@
   --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
 }
 * {
   box-sizing: border-box;
@@ -59,7 +65,7 @@ body::before {
   position: absolute;
   inset: 0 0 auto;
   height: 1000px;
-  background: radial-gradient(ellipse at 50% 22%, #16242260, transparent 56%);
+  background: radial-gradient(ellipse at 50% 22%, #16181d21, transparent 56%);
   pointer-events: none;
   z-index: -1;
 }
@@ -155,10 +161,10 @@ section[id],
   align-items: center;
   gap: 10px;
   color: var(--muted);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 1.7px;
-  text-transform: uppercase;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .eyebrow > span {
   width: 6px;
@@ -216,8 +222,8 @@ h2 {
   top: 0;
   z-index: 50;
   height: 84px;
-  background: #0b0f14f2;
-  border-bottom: 1px solid #ffffff0c;
+  background: #eff0ecf2;
+  border-bottom: 1px solid #16181d0c;
   backdrop-filter: blur(12px);
 }
 .header-inner {
@@ -304,7 +310,7 @@ h2 {
   font:
     10px var(--font-geist-mono),
     monospace;
-  letter-spacing: 1.8px;
+  letter-spacing: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -368,11 +374,11 @@ h2 {
   color: var(--button-text);
 }
 .button-primary:hover {
-  background: #95efd3;
+  background: #4b5ff0;
   transform: translateY(-2px);
 }
 .button-secondary {
-  border-color: #354039;
+  border-color: #c1c6ba;
   background: transparent;
   color: var(--text);
 }
@@ -414,7 +420,7 @@ h2 {
   font:
     8px var(--font-geist-mono),
     monospace;
-  letter-spacing: 1.5px;
+  letter-spacing: 0;
 }
 .hero-bottom a {
   display: flex;
@@ -462,7 +468,7 @@ h2 {
   font:
     8px var(--font-geist-mono),
     monospace;
-  letter-spacing: 1px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .project-grid {
@@ -507,24 +513,24 @@ h2 {
   isolation: isolate;
 }
 .project-sage {
-  --project-bg: #b4c7a5;
-  --project-ink: #233825;
+  --project-bg: #4a505a;
+  --project-ink: #cfd4c8;
 }
 .project-lilac {
-  --project-bg: #bcb6cc;
-  --project-ink: #302a3b;
+  --project-bg: #40464f;
+  --project-ink: #c9cfc2;
 }
 .project-sand {
-  --project-bg: #c9bdab;
-  --project-ink: #3c3329;
+  --project-bg: #464d56;
+  --project-ink: #c9cfc2;
 }
 .project-blue {
-  --project-bg: #aebfcb;
-  --project-ink: #263743;
+  --project-bg: #444a54;
+  --project-ink: #c7cdbf;
 }
 .project-image {
   height: 97%;
-  background: #fff;
+  background: #16181d;
   border-radius: 5px 5px 0 0;
   overflow: hidden;
   box-shadow: 0 12px 25px #0002;
@@ -537,13 +543,13 @@ h2 {
   display: flex;
   align-items: center;
   gap: 3px;
-  background: #fafafa;
+  background: #2a2a2a;
   color: #777;
 }
 .browser-chrome > span {
   width: 4px;
   height: 4px;
-  background: #c8ccce;
+  background: #3b3d42;
   border-radius: 50%;
 }
 .browser-chrome p {
@@ -567,12 +573,12 @@ h2 {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #ffffff40;
+  background: #16181d40;
   color: var(--project-ink);
   transition: background 0.2s;
 }
 .project-image-link:hover .project-open {
-  background: #fff9;
+  background: #16181d99;
 }
 .project-visual-label {
   position: absolute;
@@ -581,8 +587,8 @@ h2 {
   font:
     7px var(--font-geist-mono),
     monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
+  text-transform: none;
+  letter-spacing: 0;
   background: var(--project-bg);
   color: var(--project-ink);
   padding: 4px 7px;
@@ -650,7 +656,7 @@ h2 {
   border-radius: 3px;
   font-family: var(--font-geist-mono), monospace;
   font-size: 8px;
-  color: #b8c1cb;
+  color: #40464e;
 }
 .project-actions {
   display: flex;
@@ -816,7 +822,7 @@ h2 {
     8px var(--font-geist-mono),
     monospace;
   color: var(--muted);
-  letter-spacing: 1.5px;
+  letter-spacing: 0;
 }
 .education-note p {
   font-size: 12px;
@@ -854,7 +860,7 @@ h2 {
 }
 .timeline li:first-child .timeline-dot {
   background: var(--accent);
-  box-shadow: 0 0 0 5px #63e6be0a;
+  box-shadow: 0 0 0 5px #2f45e80a;
 }
 .timeline-meta {
   display: flex;
@@ -924,7 +930,7 @@ h2 {
   padding-block: 95px;
   border-block: 1px solid var(--border);
   background:
-    radial-gradient(ellipse at 10% 100%, #172b2230, transparent 60%), #10151b;
+    radial-gradient(ellipse at 10% 100%, #16181d10, transparent 60%), #e8ebe5;
 }
 .contact-inner {
   display: grid;
@@ -994,7 +1000,7 @@ h2 {
   color: var(--accent);
 }
 .contact-form {
-  background: #141b22;
+  background: #e2e5de;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 28px;
@@ -1011,7 +1017,7 @@ h2 {
 .contact-form label {
   display: block;
   font-size: 10px;
-  color: #c9ced7;
+  color: #34383f;
 }
 .contact-form input,
 .contact-form textarea {
@@ -1020,8 +1026,8 @@ h2 {
   min-height: 43px;
   margin-top: 8px;
   margin-bottom: 18px;
-  background: #0e141b;
-  border: 1px solid #313a44;
+  background: #e9ece6;
+  border: 1px solid #c1c7b8;
   border-radius: 4px;
   padding: 11px 12px;
   color: var(--text);
@@ -1029,7 +1035,7 @@ h2 {
 }
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
-  color: #939daa;
+  color: #5e6673;
 }
 .contact-form textarea {
   resize: vertical;
@@ -1067,7 +1073,7 @@ h2 {
   margin-top: 18px;
 }
 .form-status.error {
-  color: #ffb8ad;
+  color: #c4302b;
 }
 .form-status a {
   text-decoration: underline;
@@ -1153,8 +1159,8 @@ h2 {
 .case-meta > div > span {
   color: var(--muted);
   font: 9px var(--font-geist-mono);
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  text-transform: none;
+  letter-spacing: 0;
 }
 .case-meta p {
   font-size: 12px;
@@ -1217,7 +1223,7 @@ h2 {
 }
 .case-narrative .content-note {
   background: var(--surface);
-  border-left: 2px solid #466356;
+  border-left: 2px solid #a5af99;
   padding: 18px 20px;
   font-size: 12px;
 }
@@ -1331,7 +1337,7 @@ h2 {
     left: 0;
     right: 0;
     top: 71px;
-    background: #0f151c;
+    background: #e8ebe5;
     padding: 20px 32px 28px;
     border-bottom: 1px solid var(--border);
     box-shadow: 0 20px 40px #0005;
@@ -1473,7 +1479,7 @@ h2 {
     flex-wrap: wrap;
     font-size: 8px;
     gap: 8px;
-    letter-spacing: 1px;
+    letter-spacing: 0;
   }
   .intro-divider {
     margin-inline: 2px;
@@ -1501,7 +1507,7 @@ h2 {
   }
   .hero-bottom {
     font-size: 7px;
-    letter-spacing: 0.8px;
+    letter-spacing: 0;
     padding-block: 13px;
   }
   .hero-bottom > span {
@@ -1530,7 +1536,7 @@ h2 {
   }
   .eyebrow {
     font-size: 8px;
-    letter-spacing: 1.4px;
+    letter-spacing: 0;
   }
   .work-toolbar {
     margin-top: 0;
@@ -1801,7 +1807,7 @@ h2 {
   .hero-intro {
     font-size: 7px;
     gap: 6px;
-    letter-spacing: 0.6px;
+    letter-spacing: 0;
   }
   .hero h1 {
     font-size: 57px;

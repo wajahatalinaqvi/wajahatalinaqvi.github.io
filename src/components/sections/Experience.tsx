@@ -20,7 +20,7 @@ export function Experience() {
             View full résumé <ArrowUpRight size={15} aria-hidden="true" />
           </a>
           <div className="education-note">
-            <span>FOUNDATIONS</span>
+            <span>Foundations</span>
             <p>
               BS Computer Science
               <br />

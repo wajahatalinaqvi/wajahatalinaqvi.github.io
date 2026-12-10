@@ -98,7 +98,7 @@ h2 {
   color: var(--text);
 }
 .hero h1 .hero-secondary {
-  color: #a0aaa9;
+  color: #5d6168;
 }
 .hero h1 .headline-period {
   color: var(--accent);
@@ -192,8 +192,8 @@ h2 {
   inset: 35px -4% 0;
   z-index: -1;
   background-image:
-    linear-gradient(#96b9b10c 1px, transparent 1px),
-    linear-gradient(90deg, #96b9b10c 1px, transparent 1px);
+    linear-gradient(#565e690c 1px, transparent 1px),
+    linear-gradient(90deg, #565e690c 1px, transparent 1px);
   background-size: 44px 44px;
   transform: perspective(600px) rotateX(54deg);
   mask-image: radial-gradient(ellipse, #000, transparent 70%);
@@ -211,7 +211,7 @@ h2 {
   display: none;
 }
 .architecture-wire {
-  stroke: #3e5b4f;
+  stroke: #aeb6a2;
   stroke-width: 1.5;
   transition: stroke var(--motion-interact);
 }
@@ -249,12 +249,12 @@ h2 {
   justify-content: center;
   align-items: start;
   text-align: left;
-  border: 1px solid #35473e;
+  border: 1px solid #bdc4b4;
   border-radius: 8px;
-  background: linear-gradient(140deg, #1a2524, #11191e);
+  background: linear-gradient(140deg, #dde1d9, #e6e9e3);
   box-shadow:
-    0 8px 0 -3px #0b1116,
-    0 9px 0 -3px #33423a;
+    0 8px 0 -3px #edefeb,
+    0 9px 0 -3px #c1c7b8;
   transition:
     border-color var(--motion-interact),
     background var(--motion-interact),
@@ -287,10 +287,10 @@ h2 {
   font-size: 14px;
 }
 .architecture-panel[aria-pressed="true"] {
-  border-color: #63e6be99;
-  background: linear-gradient(140deg, #21362c, #14221f);
+  border-color: #2f45e899;
+  background: linear-gradient(140deg, #d1d6ca, #e2e5de);
   box-shadow:
-    0 8px 0 -3px #0b1410,
+    0 8px 0 -3px #eff0ec,
     0 9px 0 -3px #537c65;
 }
 .architecture-panel[aria-pressed="true"] > svg,
@@ -316,15 +316,15 @@ h2 {
   border: 1px solid #527c69;
   border-radius: 18px;
   transform: rotateX(56deg) rotateZ(45deg);
-  background: #14271f;
+  background: #e0e3db;
 }
 .architecture-core-top {
   top: -18px;
   bottom: 18px;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, #314d40, #1a3329);
-  border-color: #8bc8ac;
+  background: linear-gradient(145deg, #bcc3b3, #d6dad0);
+  border-color: #4b5ff0;
   z-index: 3;
 }
 .architecture-core-top svg {
@@ -347,7 +347,7 @@ h2 {
   font:
     9px var(--font-geist-mono),
     monospace;
-  letter-spacing: 1.2px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .architecture-explanation {
@@ -378,7 +378,7 @@ h2 {
     monospace;
   color: var(--muted);
   text-align: right;
-  letter-spacing: 0.7px;
+  letter-spacing: 0;
   padding-top: 7px;
 }
 
@@ -608,7 +608,7 @@ h2 {
   inset: 0 0 auto;
   height: 104px;
   border-left: 2px solid var(--accent);
-  background: linear-gradient(90deg, #63e6be0d, transparent);
+  background: linear-gradient(90deg, #2f45e80d, transparent);
   transform: translateY(calc(var(--active-index) * 104px));
   transition: transform 350ms var(--ease);
   pointer-events: none;
@@ -637,7 +637,7 @@ h2 {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 30px;
-  background: linear-gradient(145deg, #15231c50, #12182170);
+  background: linear-gradient(145deg, #16181d1c, #16181d27);
 }
 .skills-panel-intro {
   min-height: 150px;
@@ -667,7 +667,7 @@ h2 {
     10px var(--font-geist-mono),
     monospace;
   color: var(--muted);
-  letter-spacing: 0.8px;
+  letter-spacing: 0;
 }
 .stack-diagram-flow {
   display: grid;
@@ -685,7 +685,7 @@ h2 {
   min-height: 77px;
   padding: 10px 4px;
   background: var(--background);
-  border: 1px solid #37453e;
+  border: 1px solid #bdc4b4;
   border-radius: 4px;
   color: var(--muted);
   font-size: 10px;
@@ -702,12 +702,12 @@ h2 {
   width: 15px;
   right: 100%;
   top: 50%;
-  background: #456053;
+  background: #a7b19b;
 }
 .stack-diagram-flow > button.is-active {
   color: var(--accent);
-  border-color: #63e6be88;
-  background: #63e6be09;
+  border-color: #2f45e888;
+  background: #2f45e809;
 }
 .technology-grid {
   display: grid;
@@ -720,8 +720,8 @@ h2 {
   display: flex;
   flex-direction: column;
   align-items: start;
-  background: #0d141a;
-  border: 1px solid #2b3731;
+  background: #eaece7;
+  border: 1px solid #cbd0c4;
   border-radius: 6px;
   padding: 18px 15px;
   transition:
@@ -729,8 +729,8 @@ h2 {
     background var(--motion-interact);
 }
 .technology-card:hover {
-  border-color: #63e6be66;
-  background: #111d19;
+  border-color: #2f45e866;
+  background: #e7e9e3;
 }
 .technology-card-top {
   display: flex;
@@ -746,8 +746,8 @@ h2 {
   height: 36px;
   min-width: 36px;
   color: var(--accent);
-  background: #63e6be0b;
-  border: 1px solid #63e6be28;
+  background: #2f45e80b;
+  border: 1px solid #2f45e828;
   border-radius: 5px;
   padding-inline: 5px;
   align-self: start;
@@ -768,7 +768,7 @@ h2 {
   font:
     11px var(--font-geist-mono),
     monospace;
-  color: #b5c4bb;
+  color: #444a54;
   line-height: 1.6;
   margin-top: auto;
   padding-top: 10px;
@@ -785,7 +785,7 @@ h2 {
     10px var(--font-geist-mono),
     monospace;
   color: var(--accent);
-  letter-spacing: 1px;
+  letter-spacing: 0;
 }
 .skill-evidence > p {
   color: var(--muted);
@@ -862,7 +862,7 @@ h2 {
 .timeline li.is-reached .timeline-dot {
   border-color: var(--accent);
   background: var(--accent);
-  box-shadow: 0 0 0 5px #63e6be10;
+  box-shadow: 0 0 0 5px #2f45e810;
 }
 .timeline .current-role h3 {
   color: var(--text);
@@ -905,7 +905,7 @@ h2 {
 .contact-form textarea {
   font-size: 16px;
   padding: 12px;
-  border-color: #46514e;
+  border-color: #aeb3a8;
   transition:
     border-color var(--motion-interact),
     box-shadow var(--motion-interact);
@@ -913,7 +913,7 @@ h2 {
 .contact-form input:focus,
 .contact-form textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px #63e6be0a;
+  box-shadow: 0 0 0 3px #2f45e80a;
 }
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
@@ -933,13 +933,13 @@ h2 {
   margin: -9px 0 17px;
   font-size: 12px;
   line-height: 1.6;
-  color: #ffb8ad;
+  color: #c4302b;
 }
 .required-marker {
   color: var(--accent);
 }
 .contact-form [aria-invalid="true"] {
-  border-color: #dc8c80;
+  border-color: #c4302b;
 }
 .footer-name {
   font-size: 16px;
@@ -1090,7 +1090,7 @@ h2 {
     display: none;
   }
   .skills-category-list > button[aria-selected="true"] {
-    background: #63e6be0b;
+    background: #2f45e80b;
     box-shadow: inset 0 -2px var(--accent);
   }
   .skills-sidebar-note {
@@ -1240,7 +1240,7 @@ h2 {
   }
   .architecture-core-caption {
     font-size: 13px;
-    letter-spacing: 1px;
+    letter-spacing: 0;
   }
   .architecture-connections-desktop {
     display: none;

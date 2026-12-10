@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { Bricolage_Grotesque } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { profile } from "@/content/profile";
@@ -11,27 +12,36 @@ import "./experience.css";
 import "./showcase.css";
 import "./interactive.css";
 import "./blog.css";
+import "./stack.css";
 import { SmoothScroll } from "@/components/animations/SmoothScroll";
 import { Cursor } from "@/components/animations/Cursor";
 import { CommandPalette } from "@/components/interactive/CommandPalette";
 
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["wdth", "opsz"],
+  variable: "--font-display",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: {
-    default: "Wajahat Naqvi | Shopify Full-Stack Developer",
+    default: "Wajahat Naqvi | Full-Stack Developer",
     template: "%s — Wajahat Naqvi",
   },
   description:
-    "Wajahat Naqvi is a Shopify full-stack developer in Lahore, Pakistan, specializing in Shopify apps, Liquid, React, Next.js, Laravel, GraphQL, APIs, ecommerce automation, and AI workflows.",
+    "Wajahat Naqvi is a full-stack developer in Lahore, Pakistan, building web applications end to end with React, Next.js, TypeScript, PHP, Laravel, REST and GraphQL APIs, and third-party integrations including Shopify.",
   keywords: [
     "Wajahat Naqvi",
-    "Shopify Developer",
-    "Shopify App Developer",
     "Full-Stack Developer",
+    "Full-Stack Web Developer",
     "React Developer",
     "Next.js Developer",
     "Laravel Developer",
-    "Shopify Liquid",
+    "PHP Developer",
+    "API Integration",
+    "Shopify Integration",
     "GraphQL",
     "Ecommerce Developer",
     "Lahore Pakistan",
@@ -44,9 +54,9 @@ export const metadata: Metadata = {
     types: { "application/rss+xml": "/blog/rss.xml" },
   },
   openGraph: {
-    title: "Wajahat Naqvi | Shopify Full-Stack Developer",
+    title: "Wajahat Naqvi | Full-Stack Developer",
     description:
-      "Shopify app developer and full-stack engineer building with Liquid, React, Next.js, Laravel, GraphQL, APIs, ecommerce automation, and AI workflows.",
+      "Full-stack developer building web applications end to end: React and Next.js interfaces, Laravel and PHP backends, APIs, and integrations.",
     url: "/",
     siteName: "Wajahat Naqvi",
     type: "profile",
@@ -56,15 +66,15 @@ export const metadata: Metadata = {
         url: "/images/social-card.png",
         width: 1200,
         height: 630,
-        alt: "Wajahat Naqvi | Shopify Full-Stack Developer",
+        alt: "Wajahat Naqvi | Full-Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wajahat Naqvi | Shopify Full-Stack Developer",
+    title: "Wajahat Naqvi | Full-Stack Developer",
     description:
-      "Shopify app developer and full-stack engineer in Lahore, Pakistan.",
+      "Full-stack developer in Lahore, Pakistan: React, Next.js, Laravel, APIs and integrations.",
     images: ["/images/social-card.png"],
   },
   robots: {
@@ -76,15 +86,18 @@ export const metadata: Metadata = {
   verification: { google: "tEo1fM4wNdMSfOtfsmYj9SyXsNDRicm3eKm-3C_vpFg" },
 };
 export const viewport: Viewport = {
-  themeColor: "#0b0f14",
-  colorScheme: "dark",
+  themeColor: "#E4E7E1",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html
+      lang="en"
+      className={`${GeistSans.variable} ${GeistMono.variable} ${display.variable}`}
+    >
       <body id="top">
         <a className="skip-link" href="#main-content">
           Skip to content

@@ -1,90 +1,66 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Github, Linkedin } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { SystemVisual } from "@/components/visuals/SystemVisual";
+import { Github, Linkedin } from "lucide-react";
 import { profile } from "@/content/profile";
 import { HeroMotion } from "@/components/animations/HeroMotion";
-import { HeroField } from "@/components/visuals/HeroField";
+import { StackStage } from "@/components/sections/StackStage";
 
 export function Hero() {
   return (
     <HeroMotion>
-      <div className="hero-intro" data-hero>
-        <span className="status-dot" />
-        <span className="hero-scramble">SHOPIFY FULL-STACK DEVELOPER</span>
-        <span className="intro-divider" />
-        <span className="hero-scramble">BASED IN LAHORE, PK</span>
-      </div>
-      <HeroField />
-      <div className="hero-spotlight" aria-hidden="true" />
-      <h1
-        id="hero-heading"
-        aria-label="Hi, I’m Wajahat Naqvi, a Shopify Full-Stack Developer"
-      >
-        <span className="hero-mask hero-secondary">
-          <span className="hero-line-group">
-            <span className="hero-line hero-line-a">Hi, I’m</span>
-            <span className="hero-avatar-wrap">
-              <Image
-                className="hero-avatar"
-                src="/images/wajahat-naqvi.webp"
-                alt=""
-                width={180}
-                height={180}
-                priority
-              />
-            </span>
+      <div className="stack-copy">
+        <p className="stack-hello" data-hero>
+          <Image
+            className="stack-avatar"
+            src="/images/wajahat-naqvi.webp"
+            alt=""
+            width={88}
+            height={88}
+            priority
+          />
+          <span>
+            Hi, I’m Wajahat Naqvi.
+            <br />
+            Full-stack developer, Lahore.
           </span>
-        </span>
-        <span className="hero-mask">
-          <span className="hero-line hero-line-b">
-            Wajahat<span className="headline-period">.</span>
+        </p>
+        <h1 id="hero-heading" className="stack-title">
+          <span className="stack-title-wide">Interface</span>{" "}
+          <span className="stack-title-narrow">to infrastructure.</span>
+          <span className="sr-only"> Wajahat Naqvi, full-stack developer.</span>
+        </h1>
+        <p className="stack-lede" data-hero>
+          I build web applications end to end: React and Next.js front ends,
+          Laravel and PHP back ends, and the APIs and integrations that connect
+          them.
+        </p>
+        <div className="stack-actions" data-hero>
+          <a className="button button-primary" href="#work" data-magnetic>
+            <span data-magnetic-content>See my work</span>
+          </a>
+          <a className="button button-secondary" href="#contact" data-magnetic>
+            <span data-magnetic-content>Start a project</span>
+          </a>
+          <span className="stack-socials">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
+              <Github size={18} aria-hidden="true" />
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <Linkedin size={18} aria-hidden="true" />
+            </a>
           </span>
-        </span>
-        <span className="sr-only"> Naqvi, Shopify Full-Stack Developer</span>
-      </h1>
-      <p className="hero-description" data-hero>
-        <span className="sr-only">
-          I build Shopify apps, Liquid storefronts, React interfaces, and
-          Laravel APIs, from interface to infrastructure.
-        </span>
-        <span aria-hidden="true">
-          I build{" "}
-          <span className="hero-rotator">
-            <span className="hero-rotator-word">Shopify apps</span>
-            <span className="hero-caret" />
-          </span>
-          <br />
-          from interface to infrastructure.
-        </span>
-      </p>
-      <div className="hero-actions" data-hero>
-        <Button href="#work">View my work</Button>
-        <Button href="#contact" secondary>
-          Let’s connect
-        </Button>
+        </div>
       </div>
-      <div className="hero-socials" data-hero>
-        <a href={profile.github} target="_blank" rel="noreferrer">
-          <Github size={15} aria-hidden="true" />
-          GitHub
-          <ArrowUpRight size={12} aria-hidden="true" />
-        </a>
-        <span />
-        <a href={profile.linkedin} target="_blank" rel="noreferrer">
-          <Linkedin size={15} aria-hidden="true" />
-          LinkedIn
-          <ArrowUpRight size={12} aria-hidden="true" />
-        </a>
-      </div>
-      <SystemVisual />
-      <div className="hero-bottom">
-        <a href="#work">
-          <ArrowDown size={14} aria-hidden="true" />
-          SCROLL TO EXPLORE
-        </a>
-        <span>GOOD INTERFACES. SOLID FOUNDATIONS.</span>
-      </div>
+      <StackStage />
     </HeroMotion>
   );
 }

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!match) return {};
   return {
     title: `${match.name} articles`,
-    description: `Articles by Wajahat Naqvi about ${match.name}: practical notes from building Shopify apps, storefronts, and full-stack web products.`,
+    description: `Articles by Wajahat Naqvi about ${match.name}: practical notes from building full-stack web products.`,
     alternates: { canonical: `/blog/tags/${tag}/` },
   };
 }

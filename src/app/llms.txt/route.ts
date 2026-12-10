@@ -10,9 +10,9 @@ export const dynamic = "force-static";
 // generated from the same content files as the site so it never drifts.
 export function GET() {
   const lines = [
-    `# ${profile.name} — Shopify Full-Stack Developer`,
+    `# ${profile.name} — Full-Stack Developer`,
     "",
-    `> ${profile.name} is a Shopify full-stack developer based in Lahore, Pakistan. He builds Shopify apps, Liquid storefronts, React interfaces, and Laravel/PHP backends and APIs.`,
+    `> ${profile.name} is a full-stack developer based in Lahore, Pakistan, building web applications end to end: React and Next.js interfaces, Laravel/PHP backends, REST and GraphQL APIs, and integrations including Shopify apps and storefronts.`,
     "",
     `- Portfolio: ${profile.url}/`,
     `- GitHub: ${profile.github}`,

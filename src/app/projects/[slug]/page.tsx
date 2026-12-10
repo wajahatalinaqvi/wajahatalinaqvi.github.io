@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       project.name,
       ...project.stack,
       platformLabel(project),
-      "Shopify developer",
+      "Full-stack developer",
       "Wajahat Naqvi",
     ],
     alternates: { canonical: `/projects/${slug}/` },

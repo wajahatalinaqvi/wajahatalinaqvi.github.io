@@ -177,13 +177,29 @@ export function PageMotion({ children }: { children: ReactNode }) {
           );
         return () => cleanups.forEach((cleanup) => cleanup());
       });
-      const archive = root.current?.querySelector("details");
-      const refresh = () => ScrollTrigger.refresh();
-      archive?.addEventListener("toggle", refresh);
+      // Scroll positions are measured once, so re-measure whenever the page's
+      // height changes after load: the WebGL project ribbon replacing the
+      // grid, a filter change, the archive opening, or late-loading fonts.
+      // Without this every trigger below the change fires at the wrong place.
+      let refreshTimer = 0;
+      const refresh = () => {
+        window.clearTimeout(refreshTimer);
+        refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+      };
+      let lastHeight = root.current?.offsetHeight ?? 0;
+      const resize = new ResizeObserver(([entry]) => {
+        const height = Math.round(entry.contentRect.height);
+        if (height === lastHeight) return;
+        lastHeight = height;
+        refresh();
+      });
+      if (root.current) resize.observe(root.current);
+      document.fonts?.ready.then(refresh);
       const refreshFrame = requestAnimationFrame(refresh);
       return () => {
         cancelAnimationFrame(refreshFrame);
-        archive?.removeEventListener("toggle", refresh);
+        window.clearTimeout(refreshTimer);
+        resize.disconnect();
         media.revert();
       };
     },

@@ -5,9 +5,9 @@ import { formatDate, getPosts, getTags } from "@/lib/blog";
 import { blogGraph, jsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Blog: Shopify, React & Laravel development notes",
+  title: "Blog: full-stack development notes",
   description:
-    "Articles by Wajahat Naqvi on Shopify app development, Liquid storefronts, React interfaces, Laravel APIs, and building fast, accessible websites.",
+    "Articles by Wajahat Naqvi on full-stack development: React interfaces, Laravel APIs, integrations, and building fast, accessible websites.",
   alternates: {
     canonical: "/blog/",
     types: { "application/rss+xml": "/blog/rss.xml" },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Blog — Wajahat Naqvi",
     description:
-      "Notes on Shopify app development, Liquid storefronts, React, Laravel, and building for the web.",
+      "Notes on full-stack development: React interfaces, Laravel APIs, integrations, and building for the web.",
     url: "/blog/",
     type: "website",
     images: [{ url: "/images/social-card.png", width: 1200, height: 630 }],

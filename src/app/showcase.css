@@ -19,7 +19,7 @@ html.lenis.lenis-stopped {
   z-index: 200;
   width: 34px;
   height: 34px;
-  border: 1px solid #63e6be8c;
+  border: 1px solid #2f45e88c;
   border-radius: 999px;
   pointer-events: none;
   display: none;
@@ -38,8 +38,8 @@ html[data-custom-cursor] .cursor-ring {
 .cursor-ring[data-mode="link"] {
   width: 58px;
   height: 58px;
-  background: #63e6be14;
-  border-color: #63e6be;
+  background: #2f45e814;
+  border-color: #2f45e8;
 }
 .cursor-ring[data-mode="text"] {
   width: 4px;
@@ -60,7 +60,7 @@ html[data-custom-cursor] .cursor-ring {
     600 11px var(--font-geist-mono),
     monospace;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
   opacity: 0;
   transform: scale(0.6);
@@ -88,10 +88,10 @@ html[data-custom-cursor] .cursor-ring {
   background:
     radial-gradient(
       520px circle at calc(var(--spot-x) + 20vw) var(--spot-y),
-      #63e6be17,
+      #2f45e817,
       transparent 65%
     ),
-    radial-gradient(900px circle at 50% 0%, #63e6be0a, transparent 70%);
+    radial-gradient(900px circle at 50% 0%, #2f45e80a, transparent 70%);
   transition: opacity 1s;
 }
 .hero[data-spotlight] .hero-spotlight {
@@ -153,7 +153,7 @@ html[data-custom-cursor] .cursor-ring {
   padding: 14px 26px 14px 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: #0f151b;
+  background: #e9ebe6;
   font-size: clamp(20px, 2.4vw, 34px);
   font-weight: 500;
   letter-spacing: -0.04em;
@@ -165,14 +165,14 @@ html[data-custom-cursor] .cursor-ring {
 }
 .marquee-row:nth-child(3) .marquee-item {
   background: transparent;
-  color: #a0aaa9;
+  color: #5d6168;
 }
 .marquee-item small {
   font:
     10px var(--font-geist-mono),
     monospace;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--muted);
   align-self: flex-start;
   margin-top: 6px;
@@ -183,7 +183,7 @@ html[data-custom-cursor] .cursor-ring {
   width: 1.6em;
   height: 1.6em;
   border-radius: 999px;
-  background: #63e6be1a;
+  background: #2f45e81a;
   color: var(--accent);
   font:
     600 0.42em var(--font-geist-mono),
@@ -289,14 +289,14 @@ html[data-custom-cursor] .cursor-ring {
     padding: 30px;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: linear-gradient(160deg, #121a21, #0c1116 70%);
+    background: linear-gradient(160deg, #e4e7e0, #edefea 70%);
     transition:
       border-color 0.5s var(--ease),
       background 0.5s var(--ease);
   }
   .approach-section .approach-steps li.is-current {
-    border-color: #63e6be66;
-    background: linear-gradient(160deg, #13241f, #0c1116 70%);
+    border-color: #2f45e866;
+    background: linear-gradient(160deg, #e2e5de, #edefea 70%);
   }
   .approach-section .approach-steps li > .approach-number {
     display: block;
@@ -309,12 +309,12 @@ html[data-custom-cursor] .cursor-ring {
     letter-spacing: -0.08em;
     line-height: 1;
     color: transparent;
-    -webkit-text-stroke: 1px #63e6be33;
+    -webkit-text-stroke: 1px #2f45e833;
     pointer-events: none;
     transition: -webkit-text-stroke-color 0.5s;
   }
   .approach-section .approach-steps li.is-current > .approach-number {
-    -webkit-text-stroke-color: #63e6be8a;
+    -webkit-text-stroke-color: #2f45e88a;
   }
   .approach-section .approach-steps h3 {
     font-size: clamp(30px, 2.6vw, 40px);
@@ -364,7 +364,7 @@ html[data-custom-cursor] .cursor-ring {
   opacity: 0;
   background: radial-gradient(
     260px circle at var(--glow-x, 50%) var(--glow-y, 50%),
-    #63e6be24,
+    #2f45e824,
     transparent 70%
   );
   transition: opacity 0.4s;
@@ -393,7 +393,7 @@ html[data-custom-cursor] .cursor-ring {
   text-align: center;
   overflow: hidden;
   padding-bottom: 0.06em;
-  color: #1a232b;
+  color: #daded5;
   user-select: none;
 }
 .signature-char {
@@ -402,7 +402,7 @@ html[data-custom-cursor] .cursor-ring {
   color: color-mix(
     in srgb,
     var(--accent) calc(var(--signature-glow) * 42%),
-    #1a232b
+    #daded5
   );
 }
 .site-footer-wrap .site-footer {
@@ -469,7 +469,7 @@ html[data-custom-cursor] .cursor-ring {
   padding: 14px 16px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #0e141a;
+  background: #eaece7;
 }
 .case-tech dt {
   color: var(--accent);
@@ -499,7 +499,7 @@ html[data-custom-cursor] .cursor-ring {
 }
 .case-related a:hover,
 .case-related a:focus-visible {
-  border-color: #63e6be66;
+  border-color: #2f45e866;
 }
 .case-related strong {
   font-size: 17px;
@@ -537,7 +537,7 @@ html[data-custom-cursor] .cursor-ring {
   object-fit: cover;
   border: 0.035em solid var(--accent);
   box-shadow:
-    0 0 0 0.06em #63e6be1f,
+    0 0 0 0.06em #2f45e81f,
     0 0.12em 0.4em #0009;
 }
 .hero h1:hover .hero-avatar-wrap {

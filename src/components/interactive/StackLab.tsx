@@ -244,7 +244,7 @@ export function StackLab() {
             ))}
           </div>
           <div className="lab-tray" role="group" aria-label="Your stack">
-            <span className="lab-tray-label">YOUR STACK</span>
+            <span className="lab-tray-label">Your stack</span>
             {stack.length === 0 && (
               <span className="lab-tray-empty">Drop technologies here</span>
             )}

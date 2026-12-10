@@ -229,7 +229,7 @@ export function Expertise() {
             ))}
           </ul>
           <div className="skill-evidence">
-            <span className="skill-evidence-label">IN PRACTICE</span>
+            <span className="skill-evidence-label">In practice</span>
             <p>{category.evidenceNote}</p>
             <div className="skill-evidence-links">
               {category.projects.map((slug) => {
