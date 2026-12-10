@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { FILTER_EVENT, layers, type LayerId } from "@/content/layers";
 import { hasFastWebGL } from "@/lib/webgl";
+import { ScrollTrigger } from "@/lib/motion";
 
 const StackScene = dynamic(() => import("@/components/three/StackScene"), {
   ssr: false,
@@ -23,13 +24,31 @@ export function selectLayer(id: LayerId) {
       __lenis?: { scrollTo: (el: HTMLElement, o: object) => void };
     }
   ).__lenis;
-  if (lenis) lenis.scrollTo(target, { offset: -96 });
-  else
-    target.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-    });
+  const go = () => {
+    if (lenis) lenis.scrollTo(target, { offset: -96 });
+    else
+      target.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
+  };
+  go();
+  // The filter change resizes the page, and a scroll-trigger refresh
+  // restores the scroll position, which stops a smooth scroll where it is.
+  // If one lands while this scroll is under way, carry on to the target.
+  // Stop as soon as the visitor scrolls on their own.
+  const inputs = ["wheel", "touchstart", "keydown"] as const;
+  const done = () => {
+    window.clearTimeout(timer);
+    ScrollTrigger.removeEventListener("refresh", go);
+    inputs.forEach((type) => window.removeEventListener(type, done));
+  };
+  ScrollTrigger.addEventListener("refresh", go);
+  inputs.forEach((type) =>
+    window.addEventListener(type, done, { passive: true }),
+  );
+  const timer = window.setTimeout(done, 2500);
 }
 
 export function StackStage() {
