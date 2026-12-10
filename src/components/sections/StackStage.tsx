@@ -3,19 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { FILTER_EVENT, layers, type LayerId } from "@/content/layers";
+import { hasFastWebGL } from "@/lib/webgl";
 
 const StackScene = dynamic(() => import("@/components/three/StackScene"), {
   ssr: false,
 });
-
-function hasWebGL() {
-  try {
-    const canvas = document.createElement("canvas");
-    return Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
 
 export function selectLayer(id: LayerId) {
   const layer = layers.find((item) => item.id === id);
@@ -50,13 +42,25 @@ export function StackStage() {
     fine: boolean;
   } | null>(null);
   const [visible, setVisible] = useState(true);
+  // Compiling the scene's materials can stall the main thread for a moment,
+  // so the scene mounts only once the headline entrance (~1.3s) has landed.
+  const [mounted, setMounted] = useState(false);
+  const reducedPref = env?.reduced;
+  useEffect(() => {
+    if (reducedPref === undefined) return;
+    const timer = window.setTimeout(
+      () => setMounted(true),
+      reducedPref ? 0 : 1400,
+    );
+    return () => window.clearTimeout(timer);
+  }, [reducedPref]);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const update = () =>
       setEnv({
-        webgl: hasWebGL(),
+        webgl: hasFastWebGL(),
         reduced: reduce.matches,
         fine: fine.matches,
       });
@@ -98,7 +102,7 @@ export function StackStage() {
       data-ready={env?.webgl ? "3d" : "flat"}
     >
       <div className="stack-canvas">
-        {env?.webgl && (
+        {env?.webgl && mounted && (
           <StackScene
             hovered={hovered}
             onHover={setHovered}

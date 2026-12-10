@@ -33,7 +33,7 @@ export function HeroMotion({ children }: { children: ReactNode }) {
           );
 
         // The headline's width axis follows the stack: as the layers pull
-        // apart on scroll, "Storefront" condenses toward "to server."
+        // apart on scroll, "Interface" condenses toward "to infrastructure."
         if (!mobile)
           gsap.to(".stack-title-wide", {
             "--wdth": 80,

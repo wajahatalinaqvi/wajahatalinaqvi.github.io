@@ -53,7 +53,6 @@ try {
     window.__motionEvidence = {
       heroMoved: false,
       projectMask: false,
-      wireDraw: false,
       technologiesMoved: false,
     };
     new MutationObserver((mutations) => {
@@ -61,7 +60,7 @@ try {
         const element = mutation.target;
         if (!(element instanceof Element)) continue;
         if (
-          element.matches(".hero-line, .hero-char") &&
+          element.matches(".stack-char") &&
           Math.abs(new DOMMatrix(getComputedStyle(element).transform).m42) > 2
         )
           window.__motionEvidence.heroMoved = true;
@@ -70,11 +69,6 @@ try {
           new DOMMatrix(getComputedStyle(element).transform).m22 > 0.1
         )
           window.__motionEvidence.projectMask = true;
-        if (
-          element.matches(".architecture-wire") &&
-          parseFloat(getComputedStyle(element).strokeDashoffset) > 1
-        )
-          window.__motionEvidence.wireDraw = true;
         if (
           element.matches(".technology-card") &&
           Math.abs(new DOMMatrix(getComputedStyle(element).transform).m42) > 2
@@ -88,12 +82,13 @@ try {
     });
   });
   await page.goto(base, { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".hero")).toHaveAttribute(
-    "data-motion-ready",
-    "true",
+  // The headline is split into masked letters that rise into place.
+  await expect(page.locator(".stack-char").first()).toBeAttached();
+  await expect.poll(() => matrix(page, ".stack-char", "m42")).toBe(0);
+  await expect(page.locator(".stack-legend li").last()).toHaveCSS(
+    "opacity",
+    "1",
   );
-  await expect.poll(() => matrix(page, ".hero-line", "m42")).toBe(0);
-  await expect(page.locator(".architecture-enter")).toHaveCSS("opacity", "1");
   report.motion.entry = await page.evaluate(
     () => window.__motionEvidence.heroMoved,
   );
@@ -102,70 +97,110 @@ try {
     true,
     "Masked hero entrance did not visibly move",
   );
+  const stack3d =
+    (await page.locator(".stack-stage").getAttribute("data-ready")) === "3d";
+  report.motion.stack = stack3d ? "3D stack" : "Legend only (no WebGL)";
+  if (stack3d) await expect(page.locator(".stack-canvas canvas")).toBeVisible();
   await page.screenshot({ path: "test-results/v2-hero-desktop.png" });
 
-  await page.getByRole("button", { name: "Explore backend layer" }).focus();
-  await expect(page.locator(".architecture-explanation > p")).toContainText(
-    "Laravel applications",
-  );
+  const backendLayer = page.getByRole("link", { name: /^Backend & APIs/ });
+  await backendLayer.focus();
+  await expect(backendLayer).toHaveAttribute("data-active", "true");
+  await page.getByRole("link", { name: /^Web apps/ }).click();
   await expect(
-    page.getByRole("button", { name: "Explore backend layer" }),
+    page.getByRole("button", { name: "Applications", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Explore commerce layer" }).hover();
-  await expect(page.locator(".architecture-explanation > p")).toContainText(
-    "Shopify apps",
-  );
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        Math.abs(document.querySelector("#work").getBoundingClientRect().top),
+      ),
+    )
+    .toBeLessThan(200);
+  await page.getByRole("button", { name: "All work" }).click();
   report.interactions.push(
-    "Architecture panels respond to hover and keyboard focus",
+    "Stack legend responds to focus; picking a layer filters and scrolls to the work",
   );
   await page.evaluate(() =>
     window.__lenis
       ? window.__lenis.scrollTo(0, { immediate: true })
       : scrollTo({ top: 0, behavior: "instant" }),
   );
-  await expect.poll(() => matrix(page, ".architecture-scroll", "m11")).toBe(1);
-  const initialScale = await matrix(page, ".architecture-scroll", "m11");
+  const width = () =>
+    page
+      .locator(".stack-title-wide")
+      .evaluate((element) =>
+        parseFloat(getComputedStyle(element).getPropertyValue("--wdth")),
+      );
+  // The headline condenses (variable width axis) as the hero scrolls away.
+  await page.waitForTimeout(800);
+  const wideAtTop = await width();
   await page.mouse.wheel(0, 430);
-  await expect
-    .poll(() => matrix(page, ".architecture-scroll", "m11"))
-    .toBeLessThan(initialScale - 0.005);
+  await expect.poll(width).toBeLessThan(wideAtTop - 2);
   await expect
     .poll(() => matrix(page, ".reading-progress", "m11"))
     .toBeGreaterThan(0);
   report.motion.heroScroll = true;
 
-  await scrollTo(page, ".project-card", 160);
-  await expect(page.locator(".project-summary").first()).toHaveCSS(
-    "opacity",
-    "1",
-  );
-  await expect.poll(() => matrix(page, ".project-shutter", "m22")).toBe(0);
-  const project = page.locator(".project-image-link").first();
-  const bounds = await project.boundingBox();
-  await page.mouse.move(
-    bounds.x + bounds.width * 0.88,
-    bounds.y + bounds.height * 0.72,
-  );
-  await expect
-    .poll(async () => Math.abs(await matrix(page, ".project-tilt", "m13")))
-    .toBeGreaterThan(0.005);
-  await expect(page.locator(".project-view-cue").first()).toHaveCSS(
-    "opacity",
-    "1",
-  );
-  report.motion.projectTilt = true;
-  await page.getByRole("button", { name: "Storefronts", exact: true }).click();
-  await expect(page.locator(".project-card")).toHaveCount(1);
-  await expect(page.locator(".project-card")).toHaveAttribute(
-    "data-motion-ready",
-    "true",
-  );
-  await expect(page.locator(".project-summary")).toHaveCSS("opacity", "1");
-  await page.getByRole("button", { name: "All work" }).click();
-  await expect(page.locator(".project-card")).toHaveCount(4);
-  report.interactions.push(
-    "Filtered project cards initialize their own reveal and pointer lifecycle",
-  );
+  const ribbon = (await page.locator(".ribbon").count()) > 0;
+  if (ribbon) {
+    await scrollTo(page, ".ribbon", 120);
+    const count = page.locator(".ribbon-count");
+    await expect(count).toContainText("1 of");
+    const box = await page.locator(".ribbon-canvas").boundingBox();
+    const y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width * 0.75, y);
+    await page.mouse.down();
+    for (const at of [0.65, 0.55, 0.45, 0.35, 0.25])
+      await page.mouse.move(box.x + box.width * at, y, { steps: 4 });
+    await page.mouse.up();
+    await expect(count).not.toContainText("1 of");
+    report.motion.ribbonDrag = true;
+    await page
+      .getByRole("button", { name: "Storefronts", exact: true })
+      .click();
+    await expect(count).toContainText("1 of 3");
+    await page.getByRole("button", { name: "All work" }).click();
+    await expect(count).toContainText("1 of");
+    report.interactions.push(
+      "Project ribbon drags between projects and follows the filters",
+    );
+  } else {
+    await scrollTo(page, ".project-card", 160);
+    await expect(page.locator(".project-summary").first()).toHaveCSS(
+      "opacity",
+      "1",
+    );
+    await expect.poll(() => matrix(page, ".project-shutter", "m22")).toBe(0);
+    const project = page.locator(".project-image-link").first();
+    const bounds = await project.boundingBox();
+    await page.mouse.move(
+      bounds.x + bounds.width * 0.88,
+      bounds.y + bounds.height * 0.72,
+    );
+    await expect
+      .poll(async () => Math.abs(await matrix(page, ".project-tilt", "m13")))
+      .toBeGreaterThan(0.005);
+    await expect(page.locator(".project-view-cue").first()).toHaveCSS(
+      "opacity",
+      "1",
+    );
+    report.motion.projectTilt = true;
+    await page
+      .getByRole("button", { name: "Storefronts", exact: true })
+      .click();
+    await expect(page.locator(".project-card")).toHaveCount(1);
+    await expect(page.locator(".project-card")).toHaveAttribute(
+      "data-motion-ready",
+      "true",
+    );
+    await expect(page.locator(".project-summary")).toHaveCSS("opacity", "1");
+    await page.getByRole("button", { name: "All work" }).click();
+    await expect(page.locator(".project-card")).toHaveCount(4);
+    report.interactions.push(
+      "Filtered project cards initialize their own reveal and pointer lifecycle",
+    );
+  }
 
   await scrollTo(page, "#about", 160);
   await expect(page.locator(".about-copy > p").last()).toHaveCSS(
@@ -292,7 +327,7 @@ try {
       ? window.__lenis.scrollTo(0, { immediate: true })
       : scrollTo({ top: 0, behavior: "instant" }),
   );
-  await expect(page.locator(".hero-line").first()).toHaveCSS("opacity", "1");
+  await expect(page.locator(".stack-title")).toHaveCSS("opacity", "1");
   for (const width of [768, 1024, 390, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await noOverflow(page);
@@ -302,27 +337,36 @@ try {
   report.motion.fastReverseResize = true;
   report.motion.traces = await page.evaluate(() => window.__motionEvidence);
   assert.ok(
-    report.motion.traces.projectMask &&
-      report.motion.traces.wireDraw &&
+    (ribbon || report.motion.traces.projectMask) &&
       report.motion.traces.technologiesMoved,
   );
 
   for (let cycle = 0; cycle < 2; cycle++) {
-    await page
-      .getByRole("link", {
-        name: "View Rocket Label Lock case study",
-        exact: true,
-      })
-      .click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Rocket Label Lock.",
-    );
-    await page.goBack();
-    await expect(page.locator(".project-card")).toHaveCount(4);
-    await expect(page.locator(".project-card").first()).toHaveAttribute(
-      "data-motion-ready",
-      "true",
-    );
+    if (ribbon) {
+      const title = await page.locator(".ribbon-title").textContent();
+      await page.getByRole("link", { name: "Read the case study" }).click();
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(
+        title,
+      );
+      await page.goBack();
+      await expect(page.locator(".ribbon")).toBeVisible();
+    } else {
+      await page
+        .getByRole("link", {
+          name: "View Rocket Label Lock case study",
+          exact: true,
+        })
+        .click();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        "Rocket Label Lock.",
+      );
+      await page.goBack();
+      await expect(page.locator(".project-card")).toHaveCount(4);
+      await expect(page.locator(".project-card").first()).toHaveAttribute(
+        "data-motion-ready",
+        "true",
+      );
+    }
     await scrollTo(page, "#about", 100);
     await expect(
       page
@@ -342,9 +386,11 @@ try {
   const cdp = await context.newCDPSession(page);
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 });
   await page.goto(base);
-  await expect(page.locator(".architecture-enter")).toHaveCSS("opacity", "1", {
-    timeout: 20000,
-  });
+  await expect(page.locator(".stack-legend li").last()).toHaveCSS(
+    "opacity",
+    "1",
+    { timeout: 20000 },
+  );
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 });
   report.motion.cpuSlowdown =
     "6x simulation: entry completes and controls remain usable";
@@ -357,10 +403,9 @@ try {
     ),
     "auto",
   );
-  await expect(page.locator(".hero-line").first()).toHaveCSS(
-    "transform",
-    "none",
-  );
+  // Reduced motion: the headline is never split into animated letters.
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.locator(".stack-char")).toHaveCount(0);
   await page.getByRole("tab", { name: /^Backend/ }).click();
   await expect(page.locator(".technology-card").first()).toHaveCSS(
     "opacity",
@@ -405,10 +450,22 @@ try {
     };
   });
   await mobile.goto(base);
-  await mobile.getByRole("button", { name: "Explore commerce layer" }).tap();
-  await expect(mobile.locator(".architecture-explanation > p")).toContainText(
-    "Shopify apps",
+  await expect(mobile.locator(".stack-stage")).toHaveAttribute(
+    "data-ready",
+    "flat",
   );
+  // Wait for hydration (the headline splits into letters) before tapping.
+  await expect(mobile.locator(".stack-char").first()).toBeAttached();
+  await mobile.getByRole("link", { name: /^Backend & APIs/ }).tap();
+  await expect
+    .poll(() =>
+      mobile.evaluate(() =>
+        Math.abs(
+          document.querySelector("#expertise").getBoundingClientRect().top,
+        ),
+      ),
+    )
+    .toBeLessThan(300);
   await mobile.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   const mobileCdp = await mobileContext.newCDPSession(mobile);
   await mobileCdp.send("Input.dispatchTouchEvent", {
@@ -449,7 +506,7 @@ try {
     .locator("#expertise")
     .screenshot({ path: "test-results/v2-skills-mobile.png" });
   report.interactions.push(
-    "Native touch scroll, tap architecture and skills, WebGL unavailable",
+    "Native touch scroll, tap a stack layer and skills, WebGL unavailable",
   );
   const noScriptContext = await browser.newContext({
     javaScriptEnabled: false,

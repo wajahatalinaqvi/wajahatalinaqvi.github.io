@@ -181,10 +181,37 @@ export function PageMotion({ children }: { children: ReactNode }) {
       // height changes after load: the WebGL project ribbon replacing the
       // grid, a filter change, the archive opening, or late-loading fonts.
       // Without this every trigger below the change fires at the wrong place.
+      // A refresh restores the scroll position, which would cut short a
+      // smooth scroll in flight (say, from picking a hero layer), so it
+      // waits until Lenis has settled.
       let refreshTimer = 0;
+      // Native smooth scrolls and touch flings stop dead on a refresh too,
+      // so any scroll in the last moment also defers it.
+      let lastScroll = 0;
+      const onScroll = () => (lastScroll = performance.now());
+      window.addEventListener("scroll", onScroll, { passive: true });
       const refresh = () => {
         window.clearTimeout(refreshTimer);
-        refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+        refreshTimer = window.setTimeout(() => {
+          const lenis = (
+            window as {
+              __lenis?: {
+                isScrolling: unknown;
+                targetScroll: number;
+                animatedScroll: number;
+              };
+            }
+          ).__lenis;
+          // isScrolling lags a frame behind a programmatic scrollTo, so
+          // also wait while Lenis still has distance left to travel.
+          const moving =
+            performance.now() - lastScroll < 200 ||
+            (lenis &&
+              (lenis.isScrolling ||
+                Math.abs(lenis.targetScroll - lenis.animatedScroll) > 1));
+          if (moving) refresh();
+          else ScrollTrigger.refresh();
+        }, 120);
       };
       let lastHeight = root.current?.offsetHeight ?? 0;
       const resize = new ResizeObserver(([entry]) => {
@@ -195,11 +222,20 @@ export function PageMotion({ children }: { children: ReactNode }) {
       });
       if (root.current) resize.observe(root.current);
       document.fonts?.ready.then(refresh);
+      // ScrollTrigger's own refresh on "load" would skip the Lenis check
+      // above, so route it through the same deferred refresh.
+      ScrollTrigger.config({
+        autoRefreshEvents: "visibilitychange,DOMContentLoaded,resize",
+      });
+      if (document.readyState !== "complete")
+        window.addEventListener("load", refresh, { once: true });
       const refreshFrame = requestAnimationFrame(refresh);
       return () => {
         cancelAnimationFrame(refreshFrame);
         window.clearTimeout(refreshTimer);
         resize.disconnect();
+        window.removeEventListener("load", refresh);
+        window.removeEventListener("scroll", onScroll);
         media.revert();
       };
     },

@@ -6,10 +6,11 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FILTER_EVENT } from "@/content/layers";
+import { hasFastWebGL } from "@/lib/webgl";
 import { projects } from "@/content/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/ui/ProjectCard";
-import { gsap, ScrollTrigger, useGSAP, pointerQuery } from "@/lib/motion";
+import { gsap, useGSAP, pointerQuery } from "@/lib/motion";
 
 const ProjectRibbon = dynamic(
   () => import("@/components/three/ProjectRibbon"),
@@ -23,11 +24,7 @@ const ribbonQuery = "(min-width: 900px) and (hover: hover) and (pointer: fine)";
 
 function canRibbon() {
   if (!window.matchMedia(ribbonQuery).matches) return false;
-  try {
-    return Boolean(document.createElement("canvas").getContext("webgl2"));
-  } catch {
-    return false;
-  }
+  return hasFastWebGL("webgl2");
 }
 export function FeaturedProjects() {
   const [filter, setFilter] = useState<string>("All work");
@@ -41,7 +38,8 @@ export function FeaturedProjects() {
     const media = window.matchMedia(ribbonQuery);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
-      setRibbon(canRibbon());
+      // Reduced motion gets the plain grid: the ribbon is a moving surface.
+      setRibbon(!motion.matches && canRibbon());
       setReduced(motion.matches);
     };
     update();
@@ -67,13 +65,8 @@ export function FeaturedProjects() {
     router.push(`/projects/${ribbonItems[index].slug}/`);
   const step = (dir: number) =>
     setActive((i) => Math.min(ribbonItems.length - 1, Math.max(0, i + dir)));
-  useGSAP(
-    () => {
-      const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
-      return () => cancelAnimationFrame(frame);
-    },
-    { scope: root, dependencies: [filter], revertOnUpdate: true },
-  );
+  // No refresh here on filter changes: PageMotion re-measures scroll triggers
+  // whenever the page height changes, once any smooth scroll has settled.
   // Archive rows: a screenshot trails the cursor, swapping as rows change.
   const [preview, setPreview] = useState<string | null>(null);
   useGSAP(

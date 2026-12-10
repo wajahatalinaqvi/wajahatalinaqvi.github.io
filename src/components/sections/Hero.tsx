@@ -24,9 +24,17 @@ export function Hero() {
           </span>
         </p>
         <h1 id="hero-heading" className="stack-title">
-          <span className="stack-title-wide">Interface</span>{" "}
-          <span className="stack-title-narrow">to infrastructure.</span>
-          <span className="sr-only"> Wajahat Naqvi, full-stack developer.</span>
+          {/* The visible words are split into animated letters, so screen
+              readers get the sentence from the hidden copy instead. */}
+          <span className="stack-title-wide" aria-hidden="true">
+            Interface
+          </span>{" "}
+          <span className="stack-title-narrow" aria-hidden="true">
+            to infrastructure.
+          </span>
+          <span className="sr-only">
+            Interface to infrastructure. Wajahat Naqvi, full-stack developer.
+          </span>
         </h1>
         <p className="stack-lede" data-hero>
           I build web applications end to end: React and Next.js front ends,

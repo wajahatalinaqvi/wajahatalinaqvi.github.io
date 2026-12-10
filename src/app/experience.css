@@ -933,13 +933,13 @@ h2 {
   margin: -9px 0 17px;
   font-size: 12px;
   line-height: 1.6;
-  color: #c4302b;
+  color: #a3221d;
 }
 .required-marker {
   color: var(--accent);
 }
 .contact-form [aria-invalid="true"] {
-  border-color: #c4302b;
+  border-color: #a3221d;
 }
 .footer-name {
   font-size: 16px;

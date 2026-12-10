@@ -41,8 +41,8 @@ try {
       });
   });
   await page.goto(base);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Hi, I’mWajahat. Naqvi, Shopify Full-Stack Developer",
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+    "Interface to infrastructure. Wajahat Naqvi, full-stack developer.",
   );
   await page.keyboard.press("Tab");
   await expect(
@@ -61,6 +61,28 @@ try {
     report.viewports.push({ width, overflow });
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(base);
+  // Desktop with WebGL2 swaps the project grid for the draggable ribbon.
+  // Wait for hydration (the hero headline splits into letters), then see
+  // whether this browser got the ribbon (it needs a GPU-backed WebGL2).
+  await expect(page.locator(".stack-char").first()).toBeAttached();
+  const webgl = (await page.locator(".ribbon").count()) > 0;
+  report.interactions.push(
+    webgl ? "Ribbon shown (GPU WebGL2)" : "Grid shown (no GPU WebGL2)",
+  );
+  if (webgl) {
+    const ribbon = page.getByRole("region", { name: /^Projects\./ });
+    await expect(ribbon).toBeVisible();
+    await expect(page.locator(".ribbon-count")).toContainText("1 of");
+    await ribbon.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator(".ribbon-count")).toContainText("2 of");
+    await page.getByRole("button", { name: "Previous project" }).click();
+    await expect(page.locator(".ribbon-count")).toContainText("1 of");
+    report.interactions.push("Project ribbon keyboard and button navigation");
+  }
+  // Reduced motion keeps the static grid, archive and direct case-study links.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(base);
   await page.getByRole("button", { name: "Storefronts", exact: true }).click();
   await expect(page.locator(".project-grid article")).toHaveCount(1);
