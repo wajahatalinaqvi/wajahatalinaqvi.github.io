@@ -270,6 +270,22 @@ try {
   assert.deepEqual(report.failedResources, [], "Failed resource requests");
   assert.deepEqual(report.consoleErrors, [], "Browser console errors");
   console.log(JSON.stringify(report, null, 2));
+} catch (error) {
+  // In CI, surface the failure as an annotation: unlike job logs, annotations
+  // are readable on the public run page without signing in.
+  if (process.env.GITHUB_ACTIONS) {
+    const where =
+      String(error.stack)
+        .split("\n")
+        .find((line) => line.includes("-qa.mjs")) ?? "";
+    const message = `${String(error.message).split("\n").slice(0, 8).join("\n")}\n${where.trim()}`;
+    console.log(
+      `::error title=%s::%s`,
+      "Browser QA",
+      message.replace(/%/g, "%25").replace(/\r/g, "").replace(/\n/g, "%0A"),
+    );
+  }
+  throw error;
 } finally {
   await writeFile(
     "test-results/browser-report.json",
