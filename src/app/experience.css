@@ -491,11 +491,6 @@ h2 {
 .project-screenshot {
   height: calc(100% - 26px);
 }
-.project-filters button {
-  font-size: 13px;
-  min-height: 44px;
-}
-.project-filters button span,
 .work-caption {
   font-size: 10px;
 }
@@ -1288,13 +1283,6 @@ h2 {
   }
   .project-image-link:focus-visible .project-view-cue {
     opacity: 1;
-  }
-  .project-filters button {
-    font-size: 12px;
-    padding-inline: 11px;
-  }
-  .project-filters button span {
-    font-size: 10px;
   }
   .project-grid {
     row-gap: 48px;

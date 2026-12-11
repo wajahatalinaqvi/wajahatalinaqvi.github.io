@@ -84,11 +84,11 @@ try {
   // Reduced motion keeps the static grid, archive and direct case-study links.
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(base);
-  await page.getByRole("button", { name: "Storefronts", exact: true }).click();
+  await page.getByRole("radio", { name: "Storefronts", exact: true }).click();
   await expect(page.locator(".project-grid article")).toHaveCount(1);
-  await page.getByRole("button", { name: "Applications", exact: true }).click();
+  await page.getByRole("radio", { name: "Applications", exact: true }).click();
   await expect(page.locator(".project-grid article")).toHaveCount(3);
-  await page.getByRole("button", { name: "All work" }).click();
+  await page.getByRole("radio", { name: "All work" }).click();
   await expect(page.locator(".project-grid article")).toHaveCount(4);
   await page.getByText("More from the archive", { exact: false }).click();
   await expect(page.locator(".archive-list a")).toHaveCount(4);
@@ -120,7 +120,7 @@ try {
       body: '{"ok":true}',
     }),
   );
-  await page.getByRole("button", { name: "Send message" }).click();
+  await page.locator("button[data-send]").click();
   await expect(
     page.getByRole("textbox", { name: "Your name", exact: true }),
   ).toBeFocused();
@@ -140,7 +140,7 @@ try {
   await page
     .getByRole("textbox", { name: "What are you working on?", exact: true })
     .fill("Testing the contact interaction without sending a real message.");
-  await page.getByRole("button", { name: "Send message" }).click();
+  await page.locator("button[data-send]").click();
   await expect(
     page.getByText("Thanks — your message has been sent."),
   ).toBeVisible();
@@ -161,7 +161,7 @@ try {
   await page
     .getByRole("textbox", { name: "What are you working on?", exact: true })
     .fill("Testing the recoverable error state without sending a message.");
-  await page.getByRole("button", { name: "Send message" }).click();
+  await page.locator("button[data-send]").click();
   await expect(page.getByText(/Your message couldn’t be sent/)).toBeVisible();
   report.interactions.push("Mocked form success and failure; no messages sent");
   await page.setViewportSize({ width: 390, height: 844 });

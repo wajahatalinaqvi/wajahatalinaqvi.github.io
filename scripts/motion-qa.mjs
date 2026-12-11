@@ -108,8 +108,8 @@ try {
   await expect(backendLayer).toHaveAttribute("data-active", "true");
   await page.getByRole("link", { name: /^Web apps/ }).click();
   await expect(
-    page.getByRole("button", { name: "Applications", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+    page.getByRole("radio", { name: "Applications", exact: true }),
+  ).toHaveAttribute("aria-checked", "true");
   await expect
     .poll(() =>
       page.evaluate(() =>
@@ -117,7 +117,7 @@ try {
       ),
     )
     .toBeLessThan(200);
-  await page.getByRole("button", { name: "All work" }).click();
+  await page.getByRole("radio", { name: "All work" }).click();
   report.interactions.push(
     "Stack legend responds to focus; picking a layer filters and scrolls to the work",
   );
@@ -157,10 +157,10 @@ try {
     await expect(count).not.toContainText("1 of");
     report.motion.ribbonDrag = true;
     await page
-      .getByRole("button", { name: "Storefronts", exact: true })
+      .getByRole("radio", { name: "Storefronts", exact: true })
       .click();
     await expect(count).toContainText("1 of 3");
-    await page.getByRole("button", { name: "All work" }).click();
+    await page.getByRole("radio", { name: "All work" }).click();
     await expect(count).toContainText("1 of");
     report.interactions.push(
       "Project ribbon drags between projects and follows the filters",
@@ -187,7 +187,7 @@ try {
     );
     report.motion.projectTilt = true;
     await page
-      .getByRole("button", { name: "Storefronts", exact: true })
+      .getByRole("radio", { name: "Storefronts", exact: true })
       .click();
     await expect(page.locator(".project-card")).toHaveCount(1);
     await expect(page.locator(".project-card")).toHaveAttribute(
@@ -195,7 +195,7 @@ try {
       "true",
     );
     await expect(page.locator(".project-summary")).toHaveCSS("opacity", "1");
-    await page.getByRole("button", { name: "All work" }).click();
+    await page.getByRole("radio", { name: "All work" }).click();
     await expect(page.locator(".project-card")).toHaveCount(4);
     report.interactions.push(
       "Filtered project cards initialize their own reveal and pointer lifecycle",

@@ -11,6 +11,7 @@ import { projects } from "@/content/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { gsap, useGSAP, pointerQuery } from "@/lib/motion";
+import { GlassTabs } from "@/components/liquid-glass";
 
 const ProjectRibbon = dynamic(
   () => import("@/components/three/ProjectRibbon"),
@@ -63,8 +64,9 @@ export function FeaturedProjects() {
   const current = ribbonItems[Math.min(active, ribbonItems.length - 1)];
   const open = (index: number) =>
     router.push(`/projects/${ribbonItems[index].slug}/`);
+  // The ribbon loops, so stepping wraps from the last project to the first.
   const step = (dir: number) =>
-    setActive((i) => Math.min(ribbonItems.length - 1, Math.max(0, i + dir)));
+    setActive((i) => (i + dir + ribbonItems.length) % ribbonItems.length);
   // No refresh here on filter changes: PageMotion re-measures scroll triggers
   // whenever the page height changes, once any smooth scroll has settled.
   // Archive rows: a screenshot trails the cursor, swapping as rows change.
@@ -137,25 +139,15 @@ export function FeaturedProjects() {
         description="A selection of application interfaces and commerce experiences I’ve helped bring to life."
       />
       <div className="work-toolbar">
-        <div
-          className="project-filters"
-          role="group"
+        <GlassTabs
           aria-label="Filter featured projects"
-        >
-          {filters.map((item) => (
-            <button
-              type="button"
-              key={item}
-              aria-pressed={filter === item}
-              onClick={() => {
-                setFilter(item);
-                setActive(0);
-              }}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
+          value={filter}
+          onValueChange={(item) => {
+            setFilter(item);
+            setActive(0);
+          }}
+          options={filters.map((item) => ({ value: item, label: item }))}
+        />
         <span className="work-caption">Projects from 2023 to 2026</span>
       </div>
       <p className="sr-only" role="status">
@@ -205,7 +197,6 @@ export function FeaturedProjects() {
             <button
               type="button"
               onClick={() => step(-1)}
-              disabled={active === 0}
               aria-label="Previous project"
             >
               <ArrowLeft size={18} aria-hidden="true" />
@@ -213,7 +204,6 @@ export function FeaturedProjects() {
             <button
               type="button"
               onClick={() => step(1)}
-              disabled={active === ribbonItems.length - 1}
               aria-label="Next project"
             >
               <ArrowRight size={18} aria-hidden="true" />

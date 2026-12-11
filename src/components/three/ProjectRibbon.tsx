@@ -9,6 +9,14 @@ import type { Project } from "@/content/projects";
 const GAP = 3.55;
 const W = 3.0;
 const H = 2.0;
+// The ribbon loops: it holds at least this many plates (repeating the projects)
+// so there is always a plate on both sides of the one in focus.
+const MIN_PLATES = 7;
+
+/** Always-positive modulo. */
+const mod = (value: number, n: number) => ((value % n) + n) % n;
+/** Distance from 0 on a loop of length n, in [-n/2, n/2). */
+const wrap = (value: number, n: number) => mod(value + n / 2, n) - n / 2;
 
 const vertex = /* glsl */ `
   uniform float uBend;
@@ -60,16 +68,17 @@ interface RibbonState {
 function Plate({
   project,
   index,
+  count,
   state,
-  active,
   hovered,
   onPick,
   onHover,
 }: {
   project: Project;
+  /** This plate's place on the loop, and the number of plates on it. */
   index: number;
+  count: number;
   state: RefObject<RibbonState>;
-  active: number;
   hovered: RefObject<number | null>;
   onPick: (index: number) => void;
   onHover: (index: number | null) => void;
@@ -95,9 +104,9 @@ function Plate({
   useFrame((_, delta) => {
     const s = state.current!;
     const m = mesh.current!;
-    const x = (index - s.offset) * GAP;
-    m.position.x = x;
-    const isFocus = index === active || hovered.current === index;
+    m.position.x = wrap(index - s.offset, count) * GAP;
+    const isActive = Math.abs(wrap(index - s.target, count)) < 0.5;
+    const isFocus = isActive || hovered.current === index;
     const u = material.current!.uniforms;
     u.uFocus.value = THREE.MathUtils.damp(
       u.uFocus.value,
@@ -108,7 +117,7 @@ function Plate({
     u.uVelocity.value = s.velocity;
     const scale = THREE.MathUtils.damp(
       m.scale.x,
-      index === active ? 1.08 : 0.92,
+      isActive ? 1.08 : 0.92,
       6,
       delta,
     );
@@ -191,12 +200,18 @@ export default function ProjectRibbon({
   });
   const hovered = useRef<number | null>(null);
   const activeRef = useRef(active);
+  const n = items.length;
+  const copies = Math.max(1, Math.ceil(MIN_PLATES / n));
+  const plates = n * copies;
 
-  // Keep the scroll target on the active project when it changes from outside.
+  // Follow the active project when it changes from outside (arrows, keys),
+  // the short way round, so stepping past the last project carries on to the first.
   useEffect(() => {
     activeRef.current = active;
-    state.current.target = active;
-  }, [active]);
+    const s = state.current;
+    const here = Math.round(s.target);
+    s.target = here + wrap(active - mod(here, n), n);
+  }, [active, n]);
 
   // Drag anywhere on the surface; release snaps to the nearest project.
   useEffect(() => {
@@ -215,24 +230,19 @@ export default function ProjectRibbon({
     const move = (event: PointerEvent) => {
       if (!dragging) return;
       const unit = el.clientWidth / 4.2;
-      const next = startTarget - (event.clientX - startX) / unit;
-      state.current.target = THREE.MathUtils.clamp(
-        next,
-        -0.4,
-        items.length - 0.6,
-      );
+      state.current.target = startTarget - (event.clientX - startX) / unit;
     };
     const up = () => {
       if (!dragging) return;
       dragging = false;
       delete el.dataset.dragging;
-      const snapped = THREE.MathUtils.clamp(
-        Math.round(state.current.target),
-        0,
-        items.length - 1,
-      );
+      const snapped = Math.round(state.current.target);
       state.current.target = snapped;
-      if (snapped !== activeRef.current) onActive(snapped);
+      const index = mod(snapped, n);
+      if (index !== activeRef.current) {
+        activeRef.current = index;
+        onActive(index);
+      }
     };
     el.addEventListener("pointerdown", down);
     window.addEventListener("pointermove", move, { passive: true });
@@ -244,7 +254,7 @@ export default function ProjectRibbon({
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
     };
-  }, [items.length, onActive, surface]);
+  }, [n, onActive, surface]);
 
   return (
     <Canvas
@@ -257,21 +267,27 @@ export default function ProjectRibbon({
     >
       <Driver state={state} reduced={reduced} />
       <Suspense fallback={null}>
-        {items.map((project, i) => (
+        {Array.from({ length: plates }, (_, i) => (
           <Plate
-            key={project.slug}
-            project={project}
+            key={i}
+            project={items[i % n]}
             index={i}
+            count={plates}
             state={state}
-            active={active}
             hovered={hovered}
             onHover={(index) => {
               hovered.current = index;
               document.body.style.cursor = index === null ? "" : "pointer";
             }}
-            onPick={(index) =>
-              index === activeRef.current ? onOpen(index) : onActive(index)
-            }
+            onPick={(plate) => {
+              const s = state.current;
+              const offset = Math.round(wrap(plate - s.target, plates));
+              if (offset === 0) return onOpen(mod(plate, n));
+              // Glide to the picked plate where it is, then report its project.
+              s.target = Math.round(s.target) + offset;
+              activeRef.current = mod(plate, n);
+              onActive(activeRef.current);
+            }}
           />
         ))}
       </Suspense>

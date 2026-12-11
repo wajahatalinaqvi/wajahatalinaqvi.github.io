@@ -11,5 +11,7 @@ export default defineConfig([
     "assets/**",
     "public/**",
     "next-env.d.ts",
+    // Vendored from bilalgursen/liquid-glass (MIT); kept verbatim, as the library asks.
+    "src/components/liquid-glass/**",
   ]),
 ]);

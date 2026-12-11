@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy, Github, Linkedin } from "lucide-react";
 import { profile } from "@/content/profile";
+import { GlassActionButton } from "@/components/liquid-glass";
 
 export function Contact() {
   const [status, setStatus] = useState<
@@ -12,10 +13,14 @@ export function Contact() {
   const [errors, setErrors] = useState<
     Partial<Record<"fullname" | "email" | "message", string>>
   >({});
+  const [failure, setFailure] = useState<"invalid" | "network">("network");
   const feedback = useRef<HTMLDivElement>(null);
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
+  const formRef = useRef<HTMLFormElement | null>(null);
+  // The glass send button runs this; Enter in a field presses that button, so both
+  // paths show the same pending and sent states. Throwing tells the button it failed.
+  async function send() {
+    const form = formRef.current;
+    if (!form) return;
     const data = new FormData(form);
     if (data.get("_gotcha")) return;
     const fields = {
@@ -36,7 +41,8 @@ export function Contact() {
     if (firstError) {
       fields[firstError].focus();
       setStatus("idle");
-      return;
+      setFailure("invalid");
+      throw new Error("Invalid fields");
     }
     setStatus("sending");
     try {
@@ -49,10 +55,18 @@ export function Contact() {
       if (!response.ok) throw new Error("Request failed");
       setStatus("success");
       form.reset();
-    } catch {
+    } catch (error) {
       setStatus("error");
+      setFailure("network");
       feedback.current?.focus();
+      throw error;
     }
+  }
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    event.currentTarget
+      .querySelector<HTMLButtonElement>("[data-send]")
+      ?.click();
   }
   async function copy() {
     try {
@@ -119,6 +133,7 @@ export function Contact() {
           method="POST"
           onSubmit={submit}
           ref={(form) => {
+            formRef.current = form;
             if (form) form.noValidate = true;
           }}
           aria-busy={status === "sending"}
@@ -205,15 +220,24 @@ export function Contact() {
           </div>
           <div className="form-submit-row">
             <span>Let’s start a conversation.</span>
-            <button
-              className="button button-primary"
-              disabled={status === "sending"}
-              type="submit"
-              data-magnetic
+            <GlassActionButton
+              data-send=""
+              size="lg"
+              material="tinted"
+              className="bg-[var(--cobalt)] text-white"
+              pendingLabel="Sending"
+              successLabel="Sent"
+              errorLabel={
+                failure === "invalid"
+                  ? "Check the form, then send"
+                  : "Not sent. Send again"
+              }
+              resetAfter={4000}
+              onAction={send}
+              onActionError={() => {}}
             >
-              {status === "sending" ? "Sending…" : "Send message"}
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </button>
+              Send message
+            </GlassActionButton>
           </div>
           <div
             ref={feedback}

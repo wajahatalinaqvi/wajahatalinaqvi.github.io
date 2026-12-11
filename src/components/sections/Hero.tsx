@@ -3,6 +3,7 @@ import { Github, Linkedin } from "lucide-react";
 import { profile } from "@/content/profile";
 import { HeroMotion } from "@/components/animations/HeroMotion";
 import { StackStage } from "@/components/sections/StackStage";
+import { HeroActions } from "@/components/sections/HeroActions";
 
 export function Hero() {
   return (
@@ -42,12 +43,7 @@ export function Hero() {
           them.
         </p>
         <div className="stack-actions" data-hero>
-          <a className="button button-primary" href="#work" data-magnetic>
-            <span data-magnetic-content>See my work</span>
-          </a>
-          <a className="button button-secondary" href="#contact" data-magnetic>
-            <span data-magnetic-content>Start a project</span>
-          </a>
+          <HeroActions />
           <span className="stack-socials">
             <a
               href={profile.github}
